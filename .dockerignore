@@ -1,0 +1,49 @@
+# Version control & CI
+.git
+.github
+
+# Python caches & environments
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.venv
+venv
+*.egg-info
+build
+dist
+.coverage
+htmlcov
+
+# Data & artifacts are (re)generated inside the image at build time
+data
+artifacts
+*.joblib
+
+# Experiment tracking & monitoring state (runs in its own containers)
+mlruns
+mlartifacts
+prometheus_data
+grafana_data
+monitoring
+
+# Infra / docs / tests not needed in the runtime image
+infra
+docs
+tests
+dvc.yaml
+docker-compose.yml
+Makefile
+.pre-commit-config.yaml
+
+# Secrets & local files
+.env
+.env.*
+!.env.example
+.vscode
+.idea
+.DS_Store
+*.log
+*.md
+!README.md

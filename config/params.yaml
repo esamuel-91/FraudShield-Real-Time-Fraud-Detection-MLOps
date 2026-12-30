@@ -1,0 +1,26 @@
+data:
+  n_transactions: 120000
+  fraud_rate: 0.008
+  seed: 42
+  test_size: 0.15
+  val_size: 0.15
+training:
+  fn_cost: 50
+  fp_cost: 1
+  pr_auc_gate: 0.30
+models:
+  logistic_regression:
+    C: 0.1
+    max_iter: 1000
+  random_forest:
+    n_estimators: 300
+    max_depth: 12
+    min_samples_leaf: 5
+    n_jobs: -1
+  hist_gradient_boosting:
+    max_iter: 400
+    learning_rate: 0.06
+    max_depth: 6
+    min_samples_leaf: 40
+drift:
+  psi_threshold: 0.20

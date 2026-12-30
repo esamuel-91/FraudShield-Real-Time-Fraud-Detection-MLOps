@@ -1,0 +1,38 @@
+target: is_fraud
+numeric_features:
+  - amount
+  - hour
+  - day_of_week
+  - is_weekend
+  - country_mismatch
+  - transactions_last_1h
+  - transactions_last_24h
+  - amount_mean_24h
+  - amount_std_24h
+  - time_since_last_txn_min
+  - account_age_days
+  - amount_log
+  - amount_zscore_user
+  - velocity_ratio
+  - is_night
+categorical_features:
+  - merchant_category
+  - device_type
+raw_columns:
+  - transaction_id
+  - timestamp
+  - user_id
+  - amount
+  - hour
+  - day_of_week
+  - is_weekend
+  - merchant_category
+  - device_type
+  - country_mismatch
+  - transactions_last_1h
+  - transactions_last_24h
+  - amount_mean_24h
+  - amount_std_24h
+  - time_since_last_txn_min
+  - account_age_days
+  - is_fraud

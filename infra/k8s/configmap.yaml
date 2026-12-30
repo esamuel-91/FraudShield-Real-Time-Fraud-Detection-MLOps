@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fraudshield-config
+  namespace: fraudshield
+  labels:
+    app: fraudshield-api
+data:
+  LOG_LEVEL: "INFO"
+  MODEL_PATH: "/app/artifacts/model.joblib"
+  PREPROCESSOR_PATH: "/app/artifacts/preprocessor.joblib"
+  # Point at an in-cluster MLflow service if one is deployed; the API
+  # serves predictions from the artifacts baked into the image and does
+  # not need MLflow on the request path.
+  MLFLOW_TRACKING_URI: "http://mlflow.fraudshield.svc.cluster.local:5000"
+  PYTHONPATH: "/app/src"

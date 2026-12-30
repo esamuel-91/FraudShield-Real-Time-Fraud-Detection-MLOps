@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fraudshield"
+version = "0.1.0"
+description = "FraudShield — real-time fraud detection with end-to-end MLOps"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Egglisten Samuel" }]
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic>=2",
+    "scikit-learn",
+    "pandas",
+    "numpy",
+    "pyyaml",
+    "joblib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "ruff"]
+tracking = ["mlflow"]
+boosting = ["xgboost", "lightgbm"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+extend-exclude = ["artifacts", "mlruns", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,61 @@
+# DVC pipeline for FraudShield.
+#
+# Each stage delegates to the training CLI with a --stage argument:
+#   PYTHONPATH=src python -m fraudshield.pipeline.training_pipeline --stage <name>
+# Running the CLI with no --stage executes the full pipeline end to end
+# (this is what the Dockerfile does at image build time).
+#
+# Reproduce everything:  dvc repro
+# Show the DAG:          dvc dag
+# Metrics:               dvc metrics show   (artifacts/model_evaluation/metrics.json)
+
+stages:
+  generate_data:
+    cmd: PYTHONPATH=src python -m fraudshield.pipeline.training_pipeline --stage generate_data
+    deps:
+      - src/fraudshield/pipeline/training_pipeline.py
+      - config
+    outs:
+      - artifacts/data_ingestion/raw.csv
+
+  validate:
+    cmd: PYTHONPATH=src python -m fraudshield.pipeline.training_pipeline --stage validate
+    deps:
+      - src/fraudshield/pipeline/training_pipeline.py
+      - config
+      - artifacts/data_ingestion/raw.csv
+    outs:
+      - artifacts/data_validation/status.json
+
+  features:
+    cmd: PYTHONPATH=src python -m fraudshield.pipeline.training_pipeline --stage features
+    deps:
+      - src/fraudshield/pipeline/training_pipeline.py
+      - config
+      - artifacts/data_validation/status.json
+    outs:
+      - artifacts/data_ingestion/train.csv
+      - artifacts/data_ingestion/test.csv
+      - artifacts/preprocessor.joblib
+
+  train:
+    cmd: PYTHONPATH=src python -m fraudshield.pipeline.training_pipeline --stage train
+    deps:
+      - src/fraudshield/pipeline/training_pipeline.py
+      - config
+      - artifacts/data_ingestion/train.csv
+      - artifacts/preprocessor.joblib
+    outs:
+      - artifacts/model.joblib
+
+  evaluate:
+    cmd: PYTHONPATH=src python -m fraudshield.pipeline.training_pipeline --stage evaluate
+    deps:
+      - src/fraudshield/pipeline/training_pipeline.py
+      - config
+      - artifacts/data_ingestion/test.csv
+      - artifacts/preprocessor.joblib
+      - artifacts/model.joblib
+    metrics:
+      - artifacts/model_evaluation/metrics.json:
+          cache: false
